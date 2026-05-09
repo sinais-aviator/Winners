@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aviator - Registre-se Agora</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      background:#000;
+      font-family:Arial, Helvetica, sans-serif;
+      color:#fff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:20px;
+      overflow:hidden;
+    }
+
+    .card{
+      width:100%;
+      max-width:620px;
+      background:#000;
+      border-radius:30px;
+      padding:50px 35px;
+      text-align:center;
+      box-shadow:
+      0 0 25px rgba(255,196,0,0.4),
+      0 0 60px rgba(255,196,0,0.15);
+      border:1px solid rgba(255,196,0,0.15);
+    }
+
+    .title{
+      font-size:70px;
+      font-weight:900;
+      color:#ffc400;
+      text-shadow:
+      0 0 10px #ffc400,
+      0 0 25px #ffc400;
+      margin-bottom:25px;
+      letter-spacing:3px;
+    }
+
+    .subtitle{
+      font-size:28px;
+      font-weight:800;
+      margin-bottom:25px;
+      text-transform:uppercase;
+    }
+
+    .desc{
+      font-size:20px;
+      line-height:1.6;
+      color:#d0d0d0;
+      margin-bottom:45px;
+    }
+
+    .btn{
+      display:block;
+      width:100%;
+      background:#69c55b;
+      color:#fff;
+      text-decoration:none;
+      padding:28px;
+      border-radius:25px;
+      font-size:32px;
+      font-weight:900;
+      transition:0.3s;
+      animation:pulse 1.5s infinite;
+    }
+
+    .btn:hover{
+      transform:scale(1.03);
+    }
+
+    @keyframes pulse{
+      0%{
+        box-shadow:0 0 0 rgba(105,197,91,0.7);
+      }
+      50%{
+        box-shadow:0 0 30px rgba(105,197,91,0.9);
+      }
+      100%{
+        box-shadow:0 0 0 rgba(105,197,91,0.7);
+      }
+    }
+
+    /* POPUP */
+
+    .popup{
+      position:fixed;
+      bottom:25px;
+      left:25px;
+      background:#0b0b0b;
+      border-left:6px solid #ffc400;
+      border-radius:18px;
+      padding:18px 22px;
+      min-width:320px;
+      max-width:90%;
+      box-shadow:0 0 20px rgba(0,0,0,0.5);
+      display:flex;
+      align-items:center;
+      gap:12px;
+      opacity:0;
+      transform:translateY(100px);
+      transition:0.5s ease;
+      z-index:9999;
+    }
+
+    .popup.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .popup-name{
+      color:#69c55b;
+      font-weight:900;
+    }
+
+    .popup-prize{
+      color:#ffc400;
+      font-weight:900;
+    }
+
+    .popup-text{
+      font-size:15px;
+      line-height:1.4;
+      color:#fff;
+    }
+
+    @media(max-width:768px){
+
+      .title{
+        font-size:48px;
+      }
+
+      .subtitle{
+        font-size:22px;
+      }
+
+      .desc{
+        font-size:17px;
+      }
+
+      .btn{
+        font-size:24px;
+        padding:22px;
+      }
+
+      .popup{
+        left:10px;
+        right:10px;
+        bottom:15px;
+        min-width:auto;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div class="title">AVIATOR</div>
+
+    <div class="subtitle">
+      REGISTRE-SE AGORA
+    </div>
+
+    <div class="desc">
+      Acesse a plataforma oficial e faça o seu registo de forma rápida e segura.
+    </div>
+
+    <a href="https://tracking.olabet.co.mz/C.ashx?btag=a_5601b_8c_&affid=5387&siteid=5601&adid=8&c="
+       target="_blank"
+       class="btn">
+      REGISTRE-SE AGORA
+    </a>
+
+  </div>
+
+  <!-- POPUP -->
+  <div class="popup" id="popup">
+    <div class="popup-text" id="popupText"></div>
+  </div>
+
+  <script>
+
+    const nomes = [
+      "Carlos Mendes",
+      "João Pedro",
+      "Ana Paula",
+      "Marcos Silva",
+      "Fernanda Costa",
+      "Mateus Elias",
+      "Paulo Sérgio",
+      "Luciana Gomes",
+      "Bruno César",
+      "Vanessa Lima",
+      "Rui Alberto",
+      "Cláudia Sofia",
+      "Nelson Joaquim",
+      "Patrícia Santos",
+      "Eduardo José",
+      "Mário Fernando",
+      "Jéssica Almeida",
+      "André Luís",
+      "Daniela Rosa",
+      "Fábio Miguel"
+    ];
+
+    const premios = [
+      "25 Voos Grátis",
+      "50 Rodadas Bônus",
+      "100% de Bônus",
+      "5.000 MT em bônus",
+      "20 Apostas Grátis",
+      "30 Voos Premium"
+    ];
+
+    const popup = document.getElementById("popup");
+    const popupText = document.getElementById("popupText");
+
+    function mostrarPopup() {
+
+      const nome = nomes[Math.floor(Math.random() * nomes.length)];
+      const premio = premios[Math.floor(Math.random() * premios.length)];
+
+      popupText.innerHTML =
+        `<span class="popup-name">${nome}</span> acabou de se registrar e recebeu <span class="popup-prize">${premio}</span>`;
+
+      popup.classList.add("show");
+
+      setTimeout(() => {
+        popup.classList.remove("show");
+      }, 3000);
+
+    }
+
+    // PRIMEIRA NOTIFICAÇÃO IMEDIATA
+    mostrarPopup();
+
+    // NOTIFICAÇÕES AUTOMÁTICAS RÁPIDAS
+    setInterval(() => {
+
+      mostrarPopup();
+
+    }, 3500);
+
+  </script>
+
+</body>
+</html>
